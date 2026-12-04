@@ -1,0 +1,58 @@
+# OverLap Recorder, the Mac app. Generate the Xcode project with
+#   xcodegen generate --spec project.yml
+# (OverLapRecorder.xcodeproj is ignored, as ios/'s is). The engine is the Swift package in this folder.
+name: OverLapRecorder
+options:
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  OverLapRecorderPackage:
+    path: .
+targets:
+  OverLapRecorder:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Licenses
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: OverLapRecorderPackage
+        product: RecorderEngine
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: OverLap Recorder
+        LSApplicationCategoryType: public.app-category.sports
+        NSBonjourServices: [_overlaprec._tcp]  # the phone link (RecorderProtocol)
+        NSLocalNetworkUsageDescription: "Lets OverLap on your iPhone find the Recorder and receive the video of each race."
+        NSCameraUsageDescription: "Reads the pack labels you hold up to the camera, so OverLap on your iPhone picks that pack."
+        CFBundleDevelopmentRegion: en
+        CFBundleAllowMixedLocalizations: true
+    settings:
+      base:
+        DEVELOPMENT_LANGUAGE: en
+        PRODUCT_BUNDLE_IDENTIFIER: fr.nchez.fpvtimer.recorder
+        PRODUCT_NAME: OverLap Recorder
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon  # App/Assets.xcassets, built by scripts/make-icon.swift
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: App/OverLapRecorder.entitlements   # camera (pack labels)
+        CODE_SIGN_IDENTITY: "-"                # ad hoc while developing; scripts/release.sh signs with the Developer ID
+        CODE_SIGN_STYLE: Manual
+        ENABLE_USER_SCRIPT_SANDBOXING: NO       # the helpers come from receiver/.work (built if missing)
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    postBuildScripts:
+      - name: Bundle the GPL helpers
+        script: '"$SRCROOT/scripts/bundle-helpers.sh" "$TARGET_BUILD_DIR/$WRAPPER_NAME"'
+        basedOnDependencyAnalysis: false

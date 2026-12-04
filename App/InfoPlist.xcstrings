@@ -1,0 +1,84 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "shouldTranslate": false
+    },
+    "CFBundleName": {
+      "shouldTranslate": false
+    },
+    "NSCameraUsageDescription": {
+      "comment": "Camera prompt on the Mac: the cockpit reads pack labels",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Liest die Akku-Etiketten, die du vor die Kamera hältst, damit OverLap auf deinem iPhone diesen Akku auswählt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Reads the pack labels you hold up to the camera, so OverLap on your iPhone picks that pack."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lee las etiquetas de batería que muestras a la cámara para que OverLap en tu iPhone elija esa batería."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lit les étiquettes de batterie que tu montres à la caméra, pour qu’OverLap sur ton iPhone choisisse cette batterie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Legge le etichette delle batterie che mostri alla fotocamera, così OverLap sul tuo iPhone sceglie quella batteria."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "comment": "Local Network prompt on the Mac: the phone finds the Recorder over the network",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Damit OverLap auf deinem iPhone den Recorder findet und das Video jedes Rennens empfängt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Lets OverLap on your iPhone find the Recorder and receive the video of each race."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permite que OverLap en tu iPhone encuentre el Recorder y reciba el vídeo de cada carrera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permet à OverLap sur ton iPhone de trouver le Recorder et de recevoir la vidéo de chaque course."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permette a OverLap sul tuo iPhone di trovare il Recorder e ricevere il video di ogni gara."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
