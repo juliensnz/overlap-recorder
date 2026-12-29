@@ -72,6 +72,29 @@ public struct StickTrack: Sendable {
     }
 }
 
+/// The quad's rates as the radio read them over the session, so a clip can carry the ones it was flown on. Not
+/// thread-safe: call from one queue.
+public struct RatesTrack: Sendable {
+    public private(set) var readings: [(time: Double, rates: QuadRates)] = []
+
+    public init() {}
+
+    /// A reading at `time` (`RecorderClock`); the same rates again change nothing
+    public mutating func append(_ r: QuadRates, at time: Double) {
+        if let last = readings.last, last.rates == r { return }
+        readings.append((time, r))
+        if readings.count > 500 { readings.removeFirst(readings.count - 500) }
+    }
+
+    /// Readings from `start` to `end` as sticks file rows (clip milliseconds from `start`), with the last one before
+    /// `start`: the rates the clip opened on
+    public func rows(from start: Double, to end: Double) -> [QuadRatesRow] {
+        let before = readings.last { $0.time < start }
+        let inside = readings.filter { $0.time >= start && $0.time <= end }
+        return ([before].compactMap { $0 } + inside).map { QuadRatesRow(t: Int((($0.time - start) * 1000).rounded()), rates: $0.rates) }
+    }
+}
+
 /// What goes beside a clip, `race-4821-20261123-213000.sticks.json`: the radio's channels over the clip.
 public struct StickSidecar: Codable, Equatable, Sendable {
     /// The radio's channel order (letters A E T R), for `Sticks`
@@ -80,16 +103,21 @@ public struct StickSidecar: Codable, Equatable, Sendable {
     public var device: String?
     /// One row per sample: clip time in milliseconds (negative for the position held at the start), then the channels
     public var rows: [[Int]]
+    /// The quad's rates over the clip, when the radio script read them (nil from a joystick or an older script)
+    public var rates: [QuadRatesRow]?
 
     /// `race-4821-….mov` → `race-4821-….sticks.json`
     public static func url(beside clip: URL) -> URL { RecorderWire.sticksFile(beside: clip) }
 
-    public init(order: String, device: String?, rows: [[Int]]) { self.order = order; self.device = device; self.rows = rows }
+    public init(order: String, device: String?, rows: [[Int]], rates: [QuadRatesRow]? = nil) {
+        self.order = order; self.device = device; self.rows = rows; self.rates = rates
+    }
 
     /// `origin`: the recorder time of the clip's time 0
-    public init(_ samples: [StickSample], origin: Double, order: String = "AETR", device: String?) {
+    public init(_ samples: [StickSample], origin: Double, order: String = "AETR", device: String?, rates: [QuadRatesRow]? = nil) {
         self.order = order
         self.device = device
+        self.rates = rates
         rows = samples.map { [Int(((($0.time - origin) * 1000)).rounded())] + $0.channels.map(Int.init) }
     }
 

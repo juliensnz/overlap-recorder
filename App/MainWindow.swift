@@ -95,7 +95,8 @@ struct SidebarStatus: View {
     }
 
     private var receiverTitle: String {
-        switch (model.phase, model.snapshot.dongle) {
+        if model.usesGoggles && model.phase != .idle { return "DJI Goggles 3" }
+        return switch (model.phase, model.snapshot.dongle) {
         case (.idle, _): String(localized: "Off", comment: "Sidebar: the receiver isn't running")
         case (_, .missing): String(localized: "Not plugged in", comment: "Sidebar: no dongle")
         default: "T3U Plus"
@@ -114,6 +115,14 @@ struct SidebarStatus: View {
 
     private var receiverDetail: String {
         let s = model.snapshot
+        if model.usesGoggles {
+            guard model.phase != .idle, s.goggles != nil, s.ready else {
+                if model.source == .goggleUSB { return String(localized: "Their picture over USB", comment: "Sidebar: what the goggles source is, on a cable, not connected yet") }
+                return String(localized: "Their picture over Wi-Fi", comment: "Sidebar: what the goggles source is, not connected yet")
+            }
+            guard s.locked else { return String(localized: "No picture", comment: "Cockpit: the receiver's picture beside the laps has no video") }
+            return "\(model.source == .goggleUSB ? "USB" : "Wi-Fi") · \(Int(s.fps.rounded())) fps"
+        }
         switch (model.phase, s.dongle) {
         case (.idle, _), (_, .missing): return String(localized: "Wi-Fi dongle as analog receiver", comment: "Sidebar: what the receiver is")
         case (_, .usb2): return String(localized: "Switching to USB 3", comment: "Sidebar")

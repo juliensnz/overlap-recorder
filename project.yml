@@ -24,6 +24,9 @@ targets:
       - path: Licenses
         type: folder
         buildPhase: resources
+      - path: RadioScript   # symlink to radio/edgetx: the radio script the Sticks card's setup guide copies to the SD card
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: OverLapRecorderPackage
         product: RecorderEngine

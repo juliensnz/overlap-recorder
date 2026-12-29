@@ -57,12 +57,13 @@ public enum ClipExporter {
         return max(clip.start, first)
     }
 
-    public static func sidecar(_ clip: PlannedClip, segments: [Segment], startDate: Date, channelMHz: Int?) -> ClipSidecar {
+    public static func sidecar(_ clip: PlannedClip, segments: [Segment], startDate: Date, channelMHz: Int?,
+                               frameDuration: Double = 1.0 / 60) -> ClipSidecar {
         let o = origin(clip, segments: segments)
         let samples = clip.samples.map { SyncSample(time: $0.time - o, tick: $0.tick, step: $0.step) }
         return ClipSidecar(kind: kindName(clip.kind), code: clip.syncCode, startDate: startDate,
                            duration: clip.end - o, endReason: clip.endReason, channelMHz: channelMHz,
-                           alignment: SyncReading.align(samples, frameDuration: 1.0 / 60), samples: samples,
+                           alignment: SyncReading.align(samples, frameDuration: frameDuration), samples: samples,
                            pack: { if case .freeFlight(_, let p, _) = clip.kind { p } else { nil } }(),
                            drone: { if case .freeFlight(_, _, let d) = clip.kind { d } else { nil } }())
     }

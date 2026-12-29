@@ -37,12 +37,16 @@ public final class ClipOutbox {
         return FileManager.default.fileExists(atPath: u.path) ? u : nil
     }
 
-    /// The clip's sticks file, nil when it has none
+    /// The clip's sticks file, nil when it has none (sticks alone: the entry's own file)
     public func sticksFile(_ id: String) -> URL? {
         guard let clip = file(id) else { return nil }
+        if isSticksOnly(id) { return clip }
         let u = StickSidecar.url(beside: clip)
         return FileManager.default.fileExists(atPath: u.path) ? u : nil
     }
+
+    /// The entry is the radio's sticks alone, with no clip (`RecorderClipInfo.sticksOnly`)
+    public func isSticksOnly(_ id: String) -> Bool { entries.first { $0.info.id == id }?.info.sticksOnly == true }
 
     /// Returns false for an unknown or already delivered clip.
     @discardableResult

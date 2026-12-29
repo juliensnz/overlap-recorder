@@ -31,11 +31,35 @@ final class RecorderModel {
     @ObservationIgnored let link = RecorderServer(queue: DispatchQueue(label: "recorder"))
     /// The phone's race screen, driven from here
     let cockpit = CockpitModel()
+    /// The radio plugged in as "USB Serial (VCP)" with the OverLap radio script: the last lap on the quad's OSD, and the
+    /// sticks for the clips. Up while the app runs, like the phone link.
+    @ObservationIgnored let radio = RadioSerial()
+    private(set) var radioStatus = RadioSerial.Status()
 
     /// Raceband MHz, 0 = find it (sweep)
     var channel: Int = UserDefaults.standard.integer(forKey: Keys.channel) {
         didSet { UserDefaults.standard.set(channel, forKey: Keys.channel); recorder?.setChannel(channel == 0 ? nil : channel) }
     }
+    /// Where the video comes from
+    enum Source: String, CaseIterable { case dongle, goggles, goggleUSB }
+    /// The goggles as a source: a development feature until it has flown (`goggleSource` in the defaults, or a Debug build)
+    static let goggleSourceEnabled: Bool = {
+        #if DEBUG
+        return true
+        #else
+        return UserDefaults.standard.bool(forKey: Keys.goggleSource)
+        #endif
+    }()
+    /// Changing it saves a running session and starts over
+    var source: Source = goggleSourceEnabled ? UserDefaults.standard.string(forKey: Keys.source).flatMap(Source.init) ?? .dongle : .dongle {
+        didSet {
+            guard source != oldValue else { return }
+            UserDefaults.standard.set(source.rawValue, forKey: Keys.source)
+            if phase == .running { stopThen { [weak self] in self?.start() } }
+        }
+    }
+    /// Records the goggles' own picture, over Wi-Fi or USB
+    var usesGoggles: Bool { source != .dongle }
     var racesByCode: Bool = UserDefaults.standard.object(forKey: Keys.racesByCode) as? Bool ?? true {
         didSet { UserDefaults.standard.set(racesByCode, forKey: Keys.racesByCode); applyRules() }
     }
@@ -45,6 +69,10 @@ final class RecorderModel {
     /// How far back Save last reaches, seconds
     var saveLastSeconds: Int = UserDefaults.standard.object(forKey: Keys.saveLast) as? Int ?? 30 {
         didSet { UserDefaults.standard.set(saveLastSeconds, forKey: Keys.saveLast) }
+    }
+    /// The radio's stick mode (1–4): needed for the sticks over USB Serial, which come by function
+    var stickMode: Int = UserDefaults.standard.object(forKey: Keys.stickMode) as? Int ?? 2 {
+        didSet { UserDefaults.standard.set(stickMode, forKey: Keys.stickMode); radio.setStickMode(stickMode) }
     }
     var keepDays: Int = UserDefaults.standard.object(forKey: Keys.keepDays) as? Int ?? 14 {
         didSet { UserDefaults.standard.set(keepDays, forKey: Keys.keepDays) }
@@ -67,14 +95,14 @@ final class RecorderModel {
 
     var isRecordingByHand: Bool { snapshot.manualSince != nil }
     /// Record and Save last need footage
-    var canRecord: Bool { phase == .running && snapshot.dongle == .ready && snapshot.sweepingChannel == nil }
+    var canRecord: Bool { phase == .running && snapshot.ready && snapshot.sweepingChannel == nil }
     /// The receiver runs with the window closed
     var keepsRunning: Bool { runInBackground && phase != .idle }
 
     enum Keys {
-        static let channel = "channel", keepDays = "keepDays", startOnLaunch = "startOnLaunch", out = "outputFolder"
+        static let channel = "channel", keepDays = "keepDays", stickMode = "stickMode", startOnLaunch = "startOnLaunch", out = "outputFolder"
         static let racesByCode = "racesByCode", keepFlights = "keepFlights", saveLast = "saveLastSeconds"
-        static let background = "runInBackground"
+        static let background = "runInBackground", source = "videoSource", goggleSource = "goggleSource"
     }
 
     @ObservationIgnored private var recorder: Recorder?
@@ -90,7 +118,15 @@ final class RecorderModel {
         // OVERLAP_LINK_NAME=… names this build's link, so `rec-client --mac …` finds it among other Recorders
         link.serviceName = ProcessInfo.processInfo.environment["OVERLAP_LINK_NAME"]
         #endif
-        link.onCockpit = { s, name in Task { @MainActor in cockpit.update(s, phone: name) } }
+        let radio = radio
+        link.onCockpit = { s, name in
+            // the latest lap stays on the OSD between races; the name comes back when the app quits
+            if let text = RadioOSD.text(s) { radio.setText(text) }
+            Task { @MainActor in cockpit.update(s, phone: name) }
+        }
+        radio.onStatus = { [weak self] s in Task { @MainActor in self?.radioStatus = s } }
+        radio.setStickMode(stickMode)
+        radio.start()
         link.onClock = { e in Task { @MainActor in cockpit.updateClock(e) } }
         cockpit.sender = { c in link.queue.async { link.send(c) } }
         let out = out
@@ -121,12 +157,19 @@ final class RecorderModel {
     func start() {
         guard phase == .idle else { return }
         problem = nil
-        guard let h = Self.helpers() else {
+        let h = Self.helpers()
+        guard h != nil || usesGoggles else {
             problem = String(localized: "The receiver helper is missing from the app. Reinstall OverLap Recorder.",
                              comment: "Live: kp_live, the program that talks to the Wi-Fi dongle, isn't inside the app")
             return
         }
-        var o = RecorderOptions(kp: h.kp, usbmode: h.usbmode, out: out, channel: channel == 0 ? nil : channel)
+        var o = RecorderOptions(kp: h?.kp ?? URL(fileURLWithPath: "kp_live"), usbmode: h?.usbmode, out: out, channel: channel == 0 ? nil : channel)
+        // development: OVERLAP_GOGGLES=127.0.0.1 records spike-screencast's fake-goggles, without searching the network
+        switch source {
+        case .dongle: break
+        case .goggles: o.source = .goggles(host: ProcessInfo.processInfo.environment["OVERLAP_GOGGLES"])
+        case .goggleUSB: o.source = .goggleUSB
+        }
         o.phoneLink = true
         o.racesByCode = racesByCode
         o.keepFlights = keepFlights
@@ -143,12 +186,13 @@ final class RecorderModel {
         r.onSnapshot = { [weak self] s in Task { @MainActor in self?.update(s) } }
         r.onFinished = { [weak self] in Task { @MainActor in self?.finished() } }
         recorder = r
+        radio.attach(r.sticks)
         session = r.session
         snapshot = RecorderSnapshot()
         snrHistory = []
         phase = .running
         activity = ProcessInfo.processInfo.beginActivity(options: [.idleSystemSleepDisabled, .userInitiated],
-                                                         reason: "Recording the analog feed")
+                                                         reason: "Recording the video feed")
         r.start()
     }
 
@@ -166,6 +210,7 @@ final class RecorderModel {
 
     private func finished() {
         recorder = nil
+        radio.attach(nil)
         phase = .idle
         snapshot = RecorderSnapshot()
         preview.clear()

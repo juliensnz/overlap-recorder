@@ -23,6 +23,9 @@ struct SettingsView: View {
             Toggle(isOn: $model.keepFlights) {
                 Text("Keep flights with no code", comment: "Settings switch")
                 Text("Practice packs longer than 10 s become clips too.", comment: "Settings detail")
+                if model.usesGoggles {
+                    Text("Not from the goggles: their picture never stops, so there is no flight to find.", comment: "Settings detail under Keep flights with no code, only with the goggles as the source")
+                }
             }
             Picker(selection: $model.saveLastSeconds) {
                 Text("30 seconds", comment: "Settings: Save last duration").tag(30)
@@ -41,6 +44,12 @@ struct SettingsView: View {
             Toggle(isOn: $model.startOnLaunch) { Text("Start the receiver when the app opens", comment: "Settings switch") }
             Toggle(isOn: Binding(get: { model.startsAtLogin }, set: { model.setStartsAtLogin($0) })) {
                 Text("Open at login", comment: "Settings toggle: the app opens when the Mac starts")
+            }
+            Picker(selection: $model.stickMode) {
+                ForEach(1...4, id: \.self) { m in Text("Mode \(m)", comment: "Settings: a radio stick mode (1 to 4)").tag(m) }
+            } label: {
+                Text("Radio stick mode", comment: "Settings picker: the radio's stick mode")
+                Text("As set on the radio (SYS › Radio setup › Mode). The sticks need it when the radio is plugged in as USB Serial.", comment: "Settings detail")
             }
             Toggle(isOn: $model.runInBackground) {
                 Text("Keep recording with the window closed", comment: "Settings switch")

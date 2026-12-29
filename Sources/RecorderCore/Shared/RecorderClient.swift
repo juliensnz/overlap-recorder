@@ -15,7 +15,8 @@ public final class RecorderClient: @unchecked Sendable {
         case clipReady(RecorderClipInfo)
         case downloading(RecorderClipInfo, fraction: Double)
         /// The clip's file in `folder`, now the receiver's: it's never touched again. Its sticks, when the Mac had some,
-        /// are beside it (`RecorderWire.sticksFile(beside:)`), the receiver's too.
+        /// are beside it (`RecorderWire.sticksFile(beside:)`), the receiver's too. Sticks alone (`sticksOnly`): no file at
+        /// that URL, the sticks beside it (none when the Mac had lost them).
         case downloaded(RecorderClipInfo, URL)
         case downloadFailed(RecorderClipInfo, String)
         /// From the Mac's cockpit, on the control connection
@@ -94,7 +95,7 @@ public final class RecorderClient: @unchecked Sendable {
     /// Downloads an announced clip (after the ones already asked for).
     public func fetch(_ info: RecorderClipInfo) {
         queue.async { [self] in
-            guard ready, requested?.id != info.id, !toFetch.contains(where: { $0.id == info.id }) else { return }
+            guard ready, requested?.id != info.id, sticksFor?.info.id != info.id, !toFetch.contains(where: { $0.id == info.id }) else { return }
             toFetch.append(info)
             next()
         }
@@ -203,7 +204,10 @@ public final class RecorderClient: @unchecked Sendable {
         let wasReady = ready
         if let d = download { try? d.file.close(); try? FileManager.default.removeItem(at: d.url) }
         if let r = requested { onEvent(.downloadFailed(r, "connection lost")) }
-        if let s = sticksFor { onEvent(.downloaded(s.info, s.url)) }      // the clip came: it goes without its sticks
+        if let s = sticksFor {
+            // the clip came: it goes without its sticks (sticks alone: nothing came)
+            onEvent(s.info.sticksOnly == true ? .downloadFailed(s.info, "connection lost") : .downloaded(s.info, s.url))
+        }
         download = nil; requested = nil; toFetch = []; sticksFor = nil
         connection = nil; ready = false
         macVersion = 0
@@ -293,6 +297,12 @@ public final class RecorderClient: @unchecked Sendable {
     private func next() {
         guard ready, requested == nil, sticksFor == nil, !toFetch.isEmpty else { return }
         let info = toFetch.removeFirst()
+        if info.sticksOnly == true {
+            // no clip: the sticks come straight, reported beside where the clip would be
+            sticksFor = (info, folder.appendingPathComponent(info.id + ".mov"), Data())
+            send(.getSticks(id: info.id))
+            return
+        }
         requested = info
         send(.getClip(id: info.id))
     }

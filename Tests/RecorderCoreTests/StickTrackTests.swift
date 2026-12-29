@@ -49,4 +49,27 @@ import Testing
         #expect(Sticks(sample) == Sticks(roll: 0.5, pitch: -0.5, throttle: 1, yaw: 0.25))
         #expect(Sticks(sample, order: "TAER") == Sticks(roll: -0.5, pitch: 1, throttle: 0.5, yaw: 0.25))
     }
+
+    @Test func ratesTrackKeepsTheRatesAClipWasFlownOn() throws {
+        func r(_ profile: Int, _ center: Int = 7) -> QuadRates {
+            QuadRates(profile: profile, type: 3, roll: [center, 67, 0], pitch: [7, 67, 0], yaw: [7, 67, 0],
+                      throttleMid: 50, throttleExpo: 0, throttleLimitType: 0, throttleLimitPercent: 100)
+        }
+        var track = RatesTrack()
+        track.append(r(1), at: 5)
+        track.append(r(1), at: 7)              // the same again: nothing new
+        track.append(r(3), at: 20)
+        track.append(r(3, 38), at: 30)
+        #expect(track.readings.count == 3)
+        #expect(track.rows(from: 10, to: 25) == [QuadRatesRow(t: -5000, rates: r(1)), QuadRatesRow(t: 10000, rates: r(3))])
+        #expect(track.rows(from: 40, to: 50) == [QuadRatesRow(t: -10000, rates: r(3, 38))])
+        #expect(RatesTrack().rows(from: 0, to: 10).isEmpty)
+        #expect(r(1).sameRates(as: r(3)))
+
+        let sc = StickSidecar([s(10, 0)], origin: 10, device: "EdgeTX radio (serial)", rates: track.rows(from: 10, to: 25))
+        let back = try JSONDecoder().decode(StickSidecar.self, from: JSONEncoder().encode(sc))
+        #expect(back.rates == sc.rates)
+        let old = try JSONDecoder().decode(StickSidecar.self, from: Data(#"{"order":"AETR","rows":[[0,1,2,3,4]]}"#.utf8))
+        #expect(old.rates == nil)
+    }
 }

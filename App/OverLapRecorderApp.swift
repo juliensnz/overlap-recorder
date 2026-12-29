@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// OverLap Recorder: records the analog feed from the Wi-Fi dongle, shows it live, and sends each race's clip to the
+/// OverLap Recorder: records the analog feed from the Wi-Fi dongle (or the goggles' own picture), shows it live, and sends each race's clip to the
 /// OverLap app on the phone. One window (Live, Clips), Settings, and a menu bar icon while the receiver runs with
 /// the window closed. See README.md, phase 3.
 @main

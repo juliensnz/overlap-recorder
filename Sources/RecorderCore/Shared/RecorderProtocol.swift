@@ -15,8 +15,9 @@ public enum RecorderWire {
     /// 2: the cockpit's control connection (`CockpitProtocol`); 3: free flights; 4: `ping`/`pong` and the race code on
     /// the Mac's screen; 5: pack labels read by the Mac's camera; 6: Discard and Continue from the Mac; 7: the track changed
     /// from the Mac; 8: free flights started on the Mac with no phone (`RecorderClipInfo.freeFlight`); 9: the phone's video
-    /// picker lists the Mac's clips with no code (`listClips`, `clipList`) and downloads one with `getClip`
-    public static let version = 9
+    /// picker lists the Mac's clips with no code (`listClips`, `clipList`) and downloads one with `getClip`; 10: the radio's
+    /// sticks over a race or flight the Mac had no picture of (`RecorderClipInfo.sticksOnly`)
+    public static let version = 10
     /// The hello role of the phone's control connection
     public static let controlRole = "phone-control"
     /// The clock both ends stamp `ping` and `pong` with: monotonic, seconds (CLOCK_MONOTONIC_RAW, the Recorder's
@@ -50,6 +51,10 @@ public struct RecorderClipInfo: Codable, Equatable, Sendable, Identifiable {
     public var pack: FlightPack?
     /// The Mac free flight's drone (version 8): its uid on the phone (`CockpitDrone.id`); nil lets the phone propose one
     public var drone: String?
+    /// Version 10: no clip, only the radio's sticks over the race or flight with `code` (the Mac had no picture: no dongle,
+    /// no signal). The phone fetches them with `getSticks`; their times are on the code's clock (0: the code's first tick),
+    /// for the phone to move onto whatever video the race gets. Only announced to a phone of version 10 or more.
+    public var sticksOnly: Bool?
 
     /// A pack as the Mac knows it: its number on the phone, and the label's code when it was scanned (the phone
     /// checks it's one of its own packs; a number alone is taken among the packs in service).
@@ -76,11 +81,55 @@ public struct RecorderClipInfo: Codable, Equatable, Sendable, Identifiable {
     }
 
     public init(id: String, code: String?, startDate: Date, duration: Double, size: Int64, alignment: Alignment?,
-                sticks: Int64? = nil, freeFlight: Bool? = nil, pack: FlightPack? = nil, drone: String? = nil) {
+                sticks: Int64? = nil, freeFlight: Bool? = nil, pack: FlightPack? = nil, drone: String? = nil, sticksOnly: Bool? = nil) {
         self.id = id; self.code = code; self.startDate = startDate; self.duration = duration; self.size = size
         self.alignment = alignment; self.sticks = sticks; self.freeFlight = freeFlight
-        self.pack = pack; self.drone = drone
+        self.pack = pack; self.drone = drone; self.sticksOnly = sticksOnly
     }
+
+    /// The link version a phone needs for this announcement
+    public var since: Int { sticksOnly == true ? 10 : 1 }
+}
+
+/// The quad's active rate profile and its rates, read by the radio script over MSP (`radio/edgetx/SCRIPTS/OLAP/rates.lua`)
+/// and kept in the clip's sticks file (`rates`). Values are Betaflight's CLI values, as `DroneTune` keeps them.
+public struct QuadRates: Codable, Equatable, Sendable {
+    /// The active rate profile, 1–6 as the Configurator numbers them
+    public var profile: Int
+    /// Betaflight's `rates_type`: 0 Betaflight, 1 Raceflight, 2 KISS, 3 Actual, 4 Quick
+    public var type: Int
+    /// rc rate, super rate, expo (`roll_rc_rate`, `roll_srate`, `roll_expo`)
+    public var roll: [Int]
+    public var pitch: [Int]
+    public var yaw: [Int]
+    public var throttleMid: Int
+    public var throttleExpo: Int
+    /// `throttle_limit_type`: 0 off, 1 scale, 2 clip
+    public var throttleLimitType: Int
+    public var throttleLimitPercent: Int
+    /// The quad's own craft name, when the radio read it
+    public var craft: String?
+
+    public init(profile: Int, type: Int, roll: [Int], pitch: [Int], yaw: [Int], throttleMid: Int, throttleExpo: Int,
+                throttleLimitType: Int, throttleLimitPercent: Int, craft: String? = nil) {
+        self.profile = profile; self.type = type; self.roll = roll; self.pitch = pitch; self.yaw = yaw
+        self.throttleMid = throttleMid; self.throttleExpo = throttleExpo
+        self.throttleLimitType = throttleLimitType; self.throttleLimitPercent = throttleLimitPercent; self.craft = craft
+    }
+
+    /// The same rates, whatever the profile number and craft name
+    public func sameRates(as o: QuadRates) -> Bool {
+        var a = self, b = o
+        a.profile = 0; b.profile = 0; a.craft = nil; b.craft = nil
+        return a == b
+    }
+}
+
+/// A rates reading in a clip's sticks file: clip time in milliseconds (negative: read before the clip started)
+public struct QuadRatesRow: Codable, Equatable, Sendable {
+    public var t: Int
+    public var rates: QuadRates
+    public init(t: Int, rates: QuadRates) { self.t = t; self.rates = rates }
 }
 
 /// What the Recorder is doing, sent on connection and whenever it changes.

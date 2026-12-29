@@ -1,38 +1,41 @@
 import RecorderCore
 import SwiftUI
 
-/// Beside the picture: the signal over the last minute, the race code, the session.
+/// Beside the picture: the signal over the last minute and the race code (only with a picture to read them from), the
+/// sticks, the session.
 struct LiveSidePanel: View {
     let model: RecorderModel
 
     var body: some View {
         let s = model.snapshot
         VStack(spacing: 12) {
-            Card {
-                MonoLabel(Text("SIGNAL", comment: "Live kicker, uppercase"))
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(s.snr.map { "\(Int($0.rounded()))" } ?? "–").font(.system(size: 34, weight: .bold)).monospacedDigit()
-                    Text(s.locked ? String(localized: "dB SNR · locked", comment: "Live: signal to noise ratio, picture locked")
-                         : String(localized: "dB SNR · no picture", comment: "Live: signal to noise ratio, no picture"))
-                        .font(.system(size: 15)).foregroundStyle(.secondary)
-                }
-                SignalBars(history: model.snrHistory).frame(height: 40)
-                Text("Last minute · weak below 15 dB", comment: "Live: under the signal chart").font(.system(size: 12)).foregroundStyle(.secondary)
-            }
-            Card {
-                MonoLabel(Text("RACE CODE", comment: "Live kicker, uppercase"))
-                if !model.racesByCode {
-                    Text("Not used", comment: "Live: race codes are ignored").font(.system(size: 15, weight: .semibold))
-                    Text("Turn on “Record races by their code” to cut a clip per race.", comment: "Live: race code card")
-                        .font(.system(size: 13)).foregroundStyle(.secondary)
-                } else if let code = s.code {
-                    Text("Race \(code)", comment: "Live: race code card title").font(.system(size: 15, weight: .semibold))
-                    Text("Read \(s.codeReads) times", comment: "Live: how many times the race code was read in the picture")
-                        .font(.system(size: 13)).foregroundStyle(.secondary)
-                } else {
-                    Text("None in the picture", comment: "Live: no race code seen").font(.system(size: 15, weight: .semibold))
-                    Text("Start a race on the phone with the code on screen: its clip starts by itself.", comment: "Live: race code card")
-                        .font(.system(size: 13)).foregroundStyle(.secondary)
+            if model.phase == .running && s.ready {
+                if let g = s.goggles { GoggleCard(goggles: g, fps: s.fps, locked: s.locked) } else { Card {
+                    MonoLabel(Text("SIGNAL", comment: "Live kicker, uppercase"))
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(s.snr.map { "\(Int($0.rounded()))" } ?? "–").font(.system(size: 34, weight: .bold)).monospacedDigit()
+                        Text(s.locked ? String(localized: "dB SNR · locked", comment: "Live: signal to noise ratio, picture locked")
+                             : String(localized: "dB SNR · no picture", comment: "Live: signal to noise ratio, no picture"))
+                            .font(.system(size: 15)).foregroundStyle(.secondary)
+                    }
+                    SignalBars(history: model.snrHistory).frame(height: 40)
+                    Text("Last minute · weak below 15 dB", comment: "Live: under the signal chart").font(.system(size: 12)).foregroundStyle(.secondary)
+                } }
+                Card {
+                    MonoLabel(Text("RACE CODE", comment: "Live kicker, uppercase"))
+                    if !model.racesByCode {
+                        Text("Not used", comment: "Live: race codes are ignored").font(.system(size: 15, weight: .semibold))
+                        Text("Turn on “Record races by their code” to cut a clip per race.", comment: "Live: race code card")
+                            .font(.system(size: 13)).foregroundStyle(.secondary)
+                    } else if let code = s.code {
+                        Text("Race \(code)", comment: "Live: race code card title").font(.system(size: 15, weight: .semibold))
+                        Text("Read \(s.codeReads) times", comment: "Live: how many times the race code was read in the picture")
+                            .font(.system(size: 13)).foregroundStyle(.secondary)
+                    } else {
+                        Text("None in the picture", comment: "Live: no race code seen").font(.system(size: 15, weight: .semibold))
+                        Text("Start a race on the phone with the code on screen: its clip starts by itself.", comment: "Live: race code card")
+                            .font(.system(size: 13)).foregroundStyle(.secondary)
+                    }
                 }
             }
             SticksCard(model: model)
@@ -84,7 +87,7 @@ struct SignalBars: View {
     }
 }
 
-/// The receiver isn't running.
+/// The receiver isn't running: in the picture's place.
 struct ReceiverOff: View {
     let model: RecorderModel
 
@@ -102,12 +105,12 @@ struct ReceiverOff: View {
             .buttonStyle(.plain)
         }
         .frame(maxWidth: 560, alignment: .leading)
-        .padding(40)
+        .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
-/// No dongle streaming yet: plug it in, it switches to USB 3, power the drone on.
+/// No dongle streaming yet, in the picture's place: plug it in, it switches to USB 3, power the drone on.
 struct SetupSteps: View {
     let model: RecorderModel
 
@@ -121,15 +124,15 @@ struct SetupSteps: View {
             Text("OverLap Recorder turns a T3U Plus Wi-Fi dongle into an analog video receiver. The picture shows here as soon as it finds your drone.",
                  comment: "Live: no dongle").font(.system(size: 15)).foregroundStyle(.secondary)
             VStack(spacing: 0) {
-                step(d == .missing ? .doing : .done,
+                Self.step(d == .missing ? .doing : .done,
                      Text("Plug the dongle into a USB 3 port", comment: "Setup step"),
                      Text("Straight into the Mac or a powered hub. A USB 2 hub is too slow for the picture.", comment: "Setup step detail"))
                 Divider().overlay(Theme.separator)
-                step(d == .usb2 ? .doing : d == .ready ? .done : .waiting,
+                Self.step(d == .usb2 ? .doing : d == .ready ? .done : .waiting,
                      Text("It switches to USB 3 by itself", comment: "Setup step"),
                      Text("The dongle starts in USB 2 mode. It disconnects once and comes back faster.", comment: "Setup step detail"))
                 Divider().overlay(Theme.separator)
-                step(.waiting,
+                Self.step(.waiting,
                      Text("Power the drone on", comment: "Setup step"),
                      Text("Its raceband channel is found in a few seconds, or pick it in Channel.", comment: "Setup step detail"))
             }
@@ -141,11 +144,11 @@ struct SetupSteps: View {
             }
         }
         .frame(maxWidth: 560, alignment: .leading)
-        .padding(40)
+        .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    private func step(_ state: StepState, _ title: Text, _ detail: Text) -> some View {
+    static func step(_ state: StepState, _ title: Text, _ detail: Text) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Group {
                 switch state {

@@ -3,15 +3,19 @@ import IOKit.hid
 import RecorderCore
 
 /// Reads the radio's sticks over USB: EdgeTX radios (the Pocket, …) show up as a joystick when plugged in and set
-/// to "USB Joystick (HID)", with channels 1–8 on its axes (X, Y, Z, Rx, Ry, Rz, then the sliders). Keeps the track
-/// for the clips and the latest position for the window. Any thread may read it.
+/// to "USB Joystick (HID)", with channels 1–8 on its axes (X, Y, Z, Rx, Ry, Rz, then the sliders). Plugged in as
+/// "USB Serial (VCP)" with the OverLap radio script instead, `RadioSerial` feeds the sticks here (`feed`); a joystick
+/// wins when both are there. Keeps the track for the clips and the latest position for the window. Any thread may read it.
 public final class StickReader: @unchecked Sendable {
     private let q = DispatchQueue(label: "sticks", qos: .userInteractive)
     private let lock = NSLock()
     private var manager: IOHIDManager?
     private var _track = StickTrack()
+    private var _rates = RatesTrack()
     private var _latest: StickSample?
-    private var _device: String?
+    private var _joystick: String?
+    /// The radio on its serial port (`feed`), when no joystick is plugged in
+    private var _serial: String?
     /// The device's axes in channel order, and their ranges
     private var axes: [(cookie: IOHIDElementCookie, min: Int, max: Int)] = []
     private var current: [Int16] = []
@@ -28,13 +32,37 @@ public final class StickReader: @unchecked Sendable {
     public init() {}
 
     /// The joystick's name, nil when none is plugged in
-    public var device: String? { lock.withLock { _device } }
+    public var device: String? { lock.withLock { _joystick ?? _serial } }
     /// The latest position, nil when none is plugged in
-    public var latest: StickSample? { lock.withLock { _device == nil ? nil : _latest } }
+    public var latest: StickSample? { lock.withLock { _joystick == nil && _serial == nil ? nil : _latest } }
 
     public func slice(from start: Double, to end: Double) -> [StickSample] {
         lock.withLock { _track.slice(from: start, to: end) }
     }
+
+    /// A sample from the radio's serial port (`RadioSerial`), ignored while a joystick is plugged in
+    public func feed(_ s: StickSample, device name: String) {
+        lock.withLock {
+            guard _joystick == nil else { return }
+            _serial = name
+            _latest = s
+            _track.append(s)
+        }
+    }
+
+    /// The quad's rates, read by the radio script (`RadioSerial`), at `time` (`RecorderClock`)
+    public func feedRates(_ r: QuadRates, at time: Double) {
+        lock.withLock { _rates.append(r, at: time) }
+    }
+
+    /// The rates over a clip, nil when none was read
+    public func rates(from start: Double, to end: Double) -> [QuadRatesRow]? {
+        let rows = lock.withLock { _rates.rows(from: start, to: end) }
+        return rows.isEmpty ? nil : rows
+    }
+
+    /// The radio left its serial port
+    public func feedEnded() { lock.withLock { _serial = nil } }
 
     public func start() {
         q.async { [self] in
@@ -70,7 +98,7 @@ public final class StickReader: @unchecked Sendable {
             IOHIDManagerClose(m, IOOptionBits(kIOHIDOptionsTypeNone))
             manager = nil
             connected = nil
-            lock.withLock { _device = nil }
+            lock.withLock { _joystick = nil }
         }
     }
 
@@ -91,7 +119,7 @@ public final class StickReader: @unchecked Sendable {
         current = Array(repeating: 0, count: axes.count)
         connected = dev
         let name = IOHIDDeviceGetProperty(dev, kIOHIDProductKey as CFString) as? String ?? "Joystick"
-        lock.withLock { _device = name }
+        lock.withLock { _joystick = name }
         onLog("sticks: \(name) (\(axes.count) channels)")
         // the joystick only reports changes: start from where the sticks are
         for (i, e) in found.enumerated() {
@@ -105,7 +133,7 @@ public final class StickReader: @unchecked Sendable {
     private func detach(_ dev: IOHIDDevice) {
         guard let c = connected, CFEqual(c, dev) else { return }
         connected = nil
-        lock.withLock { _device = nil }
+        lock.withLock { _joystick = nil }
         onLog("sticks: joystick unplugged")
     }
 

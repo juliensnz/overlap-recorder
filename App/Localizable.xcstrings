@@ -8188,6 +8188,2529 @@
           }
         }
       }
+    },
+    "OSD" : {
+      "comment" : "Live kicker, uppercase: the quad's on-screen display",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OSD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OSD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OSD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OSD"
+          }
+        }
+      }
+    },
+    "No link to the quad" : {
+      "comment" : "Live: OSD line, the radio doesn't reach the quad",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verbindung zum Quad"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enlace con el dron"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de liaison avec le drone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun collegamento con il drone"
+          }
+        }
+      }
+    },
+    "Shows “%@”" : {
+      "comment" : "Live: OSD line, the text the quad shows (a lap time)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt „%@“"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra «%@»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche « %@ »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra «%@»"
+          }
+        }
+      }
+    },
+    "Shows its name “%@”: your last lap appears during a race" : {
+      "comment" : "Live: OSD line, the quad shows its own craft name until a lap is timed",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt seinen Namen „%@“: Während eines Rennens erscheint deine letzte Runde"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra su nombre «%@»: tu última vuelta aparece durante una carrera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche son nom « %@ » : votre dernier tour apparaît pendant une course"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra il suo nome «%@»: il tuo ultimo giro appare durante una gara"
+          }
+        }
+      }
+    },
+    "The quad doesn’t answer: turn on Telemetry in Betaflight" : {
+      "comment" : "Live: OSD line, the quad never answered the radio (MSP over CRSF needs telemetry)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Quad antwortet nicht: Aktiviere Telemetry in Betaflight"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dron no responde: activa Telemetry en Betaflight"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le drone ne répond pas : activez Telemetry dans Betaflight"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il drone non risponde: attiva Telemetry in Betaflight"
+          }
+        }
+      }
+    },
+    "Reading the quad’s name…" : {
+      "comment" : "Live: OSD line, waiting for the quad's craft name",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name des Quads wird gelesen…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo el nombre del dron…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture du nom du drone…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura del nome del drone…"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "Radio setup sheet: closes it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        }
+      }
+    },
+    "Lap times on the quad’s OSD" : {
+      "comment" : "Radio setup sheet title",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rundenzeiten im OSD der Drohne"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempos de vuelta en el OSD del dron"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps au tour dans l’OSD du drone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempi sul giro nell’OSD del drone"
+          }
+        }
+      }
+    },
+    "Copy the script to the radio" : {
+      "comment" : "Radio setup step",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skript auf die Funke kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia el script a la emisora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiez le script sur la radio"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia lo script sulla radio"
+          }
+        }
+      }
+    },
+    "Plug the radio in by USB and pick “USB Storage (SD)” on it." : {
+      "comment" : "Radio setup step detail",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließe die Funke per USB an und wähle darauf „USB Storage (SD)“."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta la emisora por USB y elige «USB Storage (SD)» en ella."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branchez la radio en USB et choisissez « USB Storage (SD) » dessus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega la radio via USB e scegli «USB Storage (SD)» sulla radio."
+          }
+        }
+      }
+    },
+    "Let the script use the USB port" : {
+      "comment" : "Radio setup step",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB-Port für das Skript freigeben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deja que el script use el puerto USB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laissez le script utiliser le port USB"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lascia che lo script usi la porta USB"
+          }
+        }
+      }
+    },
+    "Add it as a telemetry screen" : {
+      "comment" : "Radio setup step",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Telemetrie-Bildschirm hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añádelo como pantalla de telemetría"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez-le comme écran de télémétrie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungilo come schermata di telemetria"
+          }
+        }
+      }
+    },
+    "Power the quad" : {
+      "comment" : "Radio setup step",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drohne einschalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciende el dron"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allumez le drone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accendi il drone"
+          }
+        }
+      }
+    },
+    "Fly a race" : {
+      "comment" : "Radio setup step",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fliege ein Rennen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuela una carrera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites une course"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai una gara"
+          }
+        }
+      }
+    },
+    "Show the script’s files" : {
+      "comment" : "Radio setup: reveals the bundled SCRIPTS folder in Finder, to copy by hand",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skriptdateien anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar los archivos del script"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les fichiers du script"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra i file dello script"
+          }
+        }
+      }
+    },
+    "50 a second" : {
+      "comment" : "Radio setup summary: the radio sends its sticks 50 times a second",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50 pro Sekunde"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50 por segundo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50 par seconde"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50 al secondo"
+          }
+        }
+      }
+    },
+    "BETAFLIGHT CLI" : {
+      "comment" : "Radio setup: kicker of the commands to paste in Betaflight, uppercase",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BETAFLIGHT-CLI"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CLI DE BETAFLIGHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CLI BETAFLIGHT"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CLI DI BETAFLIGHT"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "comment" : "Radio setup: the Betaflight commands were copied",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copié"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiato"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "comment" : "Radio setup: copies the Betaflight commands",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia"
+          }
+        }
+      }
+    },
+    "Copy the script" : {
+      "comment" : "Radio setup: button, copies the script to the SD card",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skript kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar el script"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le script"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia lo script"
+          }
+        }
+      }
+    },
+    "Craft name read" : {
+      "comment" : "Radio setup summary: the quad's craft name was read",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Craft name gelesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Craft name leído"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Craft name lu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Craft name letto"
+          }
+        }
+      }
+    },
+    "Each step ticks itself off when the Recorder sees it done." : {
+      "comment" : "Radio setup sheet: footer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Schritt wird abgehakt, sobald der Recorder sieht, dass er erledigt ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada paso se marca solo cuando el Recorder ve que está hecho."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque étape se coche toute seule quand le Recorder la voit faite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni passaggio si spunta da solo quando il Recorder lo vede completato."
+          }
+        }
+      }
+    },
+    "EdgeTX SD card · an older OverLap script" : {
+      "comment" : "Radio setup: SD card tile, the script on it is older than the app's",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EdgeTX-SD-Karte · ein älteres OverLap-Skript"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarjeta SD de EdgeTX · un script de OverLap antiguo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carte SD EdgeTX · un ancien script OverLap"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scheda SD EdgeTX · uno script OverLap vecchio"
+          }
+        }
+      }
+    },
+    "EdgeTX SD card · no OverLap script yet" : {
+      "comment" : "Radio setup: SD card tile, no script on it",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EdgeTX-SD-Karte · noch kein OverLap-Skript"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarjeta SD de EdgeTX · aún sin script de OverLap"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carte SD EdgeTX · pas encore de script OverLap"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scheda SD EdgeTX · nessuno script OverLap"
+          }
+        }
+      }
+    },
+    "First lap shown" : {
+      "comment" : "Radio setup summary row",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erste Runde angezeigt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primera vuelta mostrada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premier tour affiché"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primo giro mostrato"
+          }
+        }
+      }
+    },
+    "IN THE GOGGLES" : {
+      "comment" : "Radio setup summary: tag on the goggle view sketch, uppercase",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IN DER BRILLE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EN LAS GAFAS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DANS LES LUNETTES"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEL VISORE"
+          }
+        }
+      }
+    },
+    "It runs in the background. TELE shows it." : {
+      "comment" : "Radio setup step detail, after the EdgeTX menu path",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es läuft im Hintergrund. TELE zeigt es an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona en segundo plano. TELE lo muestra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tourne en arrière-plan. TELE l’affiche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira in background. TELE lo mostra."
+          }
+        }
+      }
+    },
+    "Lap times on the OSD" : {
+      "comment" : "Live: sticks card, row opening the radio setup guide",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rundenzeiten im OSD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempos de vuelta en el OSD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps au tour dans l’OSD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempi sul giro nell’OSD"
+          }
+        }
+      }
+    },
+    "Linked" : {
+      "comment" : "Radio setup summary: the quad, armed state unknown",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collegato"
+          }
+        }
+      }
+    },
+    "Linked · armed" : {
+      "comment" : "Radio setup summary: the quad",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden · scharf"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado · armado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté · armé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collegato · armato"
+          }
+        }
+      }
+    },
+    "Linked · disarmed" : {
+      "comment" : "Radio setup summary: the quad",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden · nicht scharf"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado · desarmado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté · désarmé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collegato · disarmato"
+          }
+        }
+      }
+    },
+    "No link to the quad: power it and check it’s bound to the radio." : {
+      "comment" : "Radio setup step detail: the quad's name was read, then the link dropped",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verbindung zur Drohne: Schalte sie ein und prüfe, ob sie an die Funke gebunden ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enlace con el dron: enciéndelo y comprueba que está vinculado a la emisora."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de liaison avec le drone : allumez-le et vérifiez qu’il est appairé à la radio."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun collegamento con il drone: accendilo e verifica che sia associato alla radio."
+          }
+        }
+      }
+    },
+    "Not tried armed yet? Check once with the props off: Betaflight may refuse the name while armed." : {
+      "comment" : "Radio setup summary: footer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht scharf getestet? Prüfe es einmal ohne Propeller: Betaflight könnte den Namen im scharfen Zustand ablehnen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Aún no lo has probado armado? Compruébalo una vez sin hélices: Betaflight podría rechazar el nombre armado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore essayé armé ? Vérifiez une fois sans hélices : Betaflight peut refuser le nom une fois armé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non l’hai ancora provato armato? Verifica una volta senza eliche: Betaflight potrebbe rifiutare il nome da armato."
+          }
+        }
+      }
+    },
+    "On %@" : {
+      "comment" : "Radio setup: the SD card the script is on (the value is its name)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su %@"
+          }
+        }
+      }
+    },
+    "Power the quad again after the fix: the radio asks once more." : {
+      "comment" : "Radio setup step detail: the radio retries when the link comes back",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte die Drohne nach der Korrektur erneut ein: Die Funke fragt noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve a encender el dron tras corregirlo: la emisora preguntará de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rallumez le drone après la correction : la radio redemande."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riaccendi il drone dopo la correzione: la radio chiede di nuovo."
+          }
+        }
+      }
+    },
+    "QUAD" : {
+      "comment" : "Radio setup summary tile kicker, uppercase",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DROHNE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DRON"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DRONE"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DRONE"
+          }
+        }
+      }
+    },
+    "Quad answers" : {
+      "comment" : "Radio setup summary row",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drohne antwortet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dron responde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le drone répond"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il drone risponde"
+          }
+        }
+      }
+    },
+    "Radio on USB Serial" : {
+      "comment" : "Radio setup summary row",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funke an USB Serial"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emisora en USB Serial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radio en USB Serial"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radio su USB Serial"
+          }
+        }
+      }
+    },
+    "SET UP THE RADIO · %lld OF 6" : {
+      "comment" : "Radio setup sheet kicker, uppercase (the value is the current step)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FUNKE EINRICHTEN · %lld VON 6"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONFIGURAR LA EMISORA · %lld DE 6"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONFIGURER LA RADIO · %lld SUR 6"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONFIGURA LA RADIO · %lld DI 6"
+          }
+        }
+      }
+    },
+    "SET UP THE RADIO · ALL SET" : {
+      "comment" : "Radio setup sheet kicker, uppercase, every step done",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FUNKE EINRICHTEN · FERTIG"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONFIGURAR LA EMISORA · LISTO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONFIGURER LA RADIO · TERMINÉ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONFIGURA LA RADIO · FATTO"
+          }
+        }
+      }
+    },
+    "Saved with each clip" : {
+      "comment" : "Radio setup summary: the sticks",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit jedem Clip gespeichert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardados con cada clip"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrés avec chaque clip"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvati con ogni clip"
+          }
+        }
+      }
+    },
+    "Script on the radio" : {
+      "comment" : "Radio setup summary row",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skript auf der Funke"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script en la emisora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script sur la radio"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script sulla radio"
+          }
+        }
+      }
+    },
+    "Set up the radio in 6 steps" : {
+      "comment" : "Live: sticks card, under the radio setup row",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funke in 6 Schritten einrichten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura la emisora en 6 pasos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurez la radio en 6 étapes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura la radio in 6 passaggi"
+          }
+        }
+      }
+    },
+    "The radio reaches the quad, but the quad doesn’t answer. Betaflight’s telemetry is off, or its TX pad isn’t wired to the receiver’s RX." : {
+      "comment" : "Radio setup step detail: MSP over CRSF got no reply",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Funke erreicht die Drohne, aber sie antwortet nicht. Die Telemetrie in Betaflight ist aus, oder ihr TX-Pad ist nicht mit dem RX des Empfängers verbunden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La emisora llega al dron, pero no responde. La telemetría de Betaflight está desactivada o su pad TX no está conectado al RX del receptor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La radio atteint le drone, mais il ne répond pas. La télémétrie de Betaflight est coupée, ou son pad TX n’est pas relié au RX du récepteur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La radio raggiunge il drone, ma non risponde. La telemetria di Betaflight è spenta, o il suo pad TX non è collegato all’RX della ricevente."
+          }
+        }
+      }
+    },
+    "Then on the radio, discover the sensors once:" : {
+      "comment" : "Radio setup step detail, before the EdgeTX menu path",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche dann auf der Funke einmal die Sensoren:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después, en la emisora, descubre los sensores una vez:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puis sur la radio, découvrez les capteurs une fois :"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poi sulla radio, rileva i sensori una volta:"
+          }
+        }
+      }
+    },
+    "Turn on the Craft name element in Betaflight’s OSD. The radio reads the quad’s name in a few seconds." : {
+      "comment" : "Radio setup step detail: waiting for the quad's craft name",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere das Element Craft name im OSD von Betaflight. Die Funke liest den Namen der Drohne in wenigen Sekunden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa el elemento Craft name en el OSD de Betaflight. La emisora lee el nombre del dron en unos segundos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez l’élément Craft name dans l’OSD de Betaflight. La radio lit le nom du drone en quelques secondes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva l’elemento Craft name nell’OSD di Betaflight. La radio legge il nome del drone in pochi secondi."
+          }
+        }
+      }
+    },
+    "Unplug the radio first, then on it:" : {
+      "comment" : "Radio setup step detail, before the EdgeTX menu path",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zieh zuerst die Funke ab, dann darauf:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero desconecta la emisora y luego, en ella:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débranchez d’abord la radio, puis dessus :"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima scollega la radio, poi sulla radio:"
+          }
+        }
+      }
+    },
+    "Update the script" : {
+      "comment" : "Radio setup: button, replaces an older script on the SD card",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skript aktualisieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizar el script"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à jour le script"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna lo script"
+          }
+        }
+      }
+    },
+    "With the OverLap script on an EdgeTX radio, the goggles show your last lap during a race, and the sticks are saved with each clip. ExpressLRS or Crossfire, Betaflight." : {
+      "comment" : "Radio setup sheet: what it does",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit dem OverLap-Skript auf einer EdgeTX-Funke zeigt die Brille während eines Rennens deine letzte Runde, und die Sticks werden mit jedem Clip gespeichert. ExpressLRS oder Crossfire, Betaflight."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con el script de OverLap en una emisora EdgeTX, las gafas muestran tu última vuelta durante una carrera y los sticks se guardan con cada clip. ExpressLRS o Crossfire, Betaflight."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec le script OverLap sur une radio EdgeTX, les lunettes affichent votre dernier tour pendant une course, et les manches sont enregistrés avec chaque clip. ExpressLRS ou Crossfire, Betaflight."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con lo script OverLap su una radio EdgeTX, il visore mostra il tuo ultimo giro durante una gara e gli stick vengono salvati con ogni clip. ExpressLRS o Crossfire, Betaflight."
+          }
+        }
+      }
+    },
+    "Your laps are on the OSD" : {
+      "comment" : "Radio setup sheet title, every step done",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Runden sind im OSD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus vueltas están en el OSD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos tours sont dans l’OSD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi giri sono nell’OSD"
+          }
+        }
+      }
+    },
+    "Plug it back in as “USB Serial (VCP)”" : {
+      "comment" : "Radio setup step",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wieder als „USB Serial (VCP)“ anschließen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve a conectarla como «USB Serial (VCP)»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebranchez-la en « USB Serial (VCP) »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricollegala come «USB Serial (VCP)»"
+          }
+        }
+      }
+    },
+    "Plug the radio into the Mac again and pick “USB Serial (VCP)” on it. Its sticks then show in the Sticks card. Quit any other app using the radio’s port." : {
+      "comment" : "Radio setup step detail",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließe die Funke wieder an den Mac an und wähle darauf „USB Serial (VCP)“. Ihre Sticks erscheinen dann in der Sticks-Karte. Beende andere Apps, die den Port der Funke nutzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve a conectar la emisora al Mac y elige «USB Serial (VCP)» en ella. Sus sticks aparecerán en la tarjeta Sticks. Cierra cualquier otra app que use el puerto de la emisora."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebranchez la radio au Mac et choisissez « USB Serial (VCP) » dessus. Ses manches apparaissent alors dans la carte Manches. Quittez toute autre app qui utilise le port de la radio."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricollega la radio al Mac e scegli «USB Serial (VCP)» sulla radio. I suoi stick compaiono nella scheda Stick. Chiudi le altre app che usano la porta della radio."
+          }
+        }
+      }
+    },
+    "Done, next step" : {
+      "comment" : "Radio setup: button, ticks off a step done on the radio",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erledigt, nächster Schritt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hecho, siguiente paso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est fait, étape suivante"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fatto, passaggio successivo"
+          }
+        }
+      }
+    },
+    "Start a race on the phone linked to this Mac: after each lap the goggles show it, like “L3 32.41”, and it stays until the next lap." : {
+      "comment" : "Radio setup step detail",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte ein Rennen auf dem iPhone, das mit diesem Mac verbunden ist: Nach jeder Runde zeigt die Brille sie an, etwa „L3 32.41“, bis zur nächsten Runde."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza una carrera en el iPhone conectado a este Mac: tras cada vuelta, las gafas la muestran, como «L3 32.41», hasta la siguiente vuelta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancez une course sur l’iPhone relié à ce Mac : après chaque tour, les lunettes l’affichent, comme « L3 32.41 », jusqu’au tour suivant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia una gara sull’iPhone collegato a questo Mac: dopo ogni giro il visore lo mostra, come «L3 32.41», fino al giro successivo."
+          }
+        }
+      }
+    },
+    "After each lap the goggles show it, and it stays there between races. On a track with laps in a row, they show the last ones together instead: “3L 22.40”. The quad’s name comes back when the Recorder quits." : {
+      "comment" : "Radio setup sheet, every step done",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach jeder Runde zeigt die Brille sie an, auch zwischen den Rennen. Auf einer Strecke mit Runden am Stück zeigt sie stattdessen die letzten zusammen: „3L 22.40“. Der Name der Drohne kommt zurück, wenn der Recorder beendet wird."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras cada vuelta, las gafas la muestran, y sigue ahí entre carreras. En un circuito con vueltas seguidas, muestran en su lugar las últimas juntas: «3L 22.40». El nombre del dron vuelve al cerrar el Recorder."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après chaque tour, les lunettes l’affichent, et il reste entre les courses. Sur un circuit avec des tours d’affilée, elles affichent plutôt les derniers ensemble : « 3L 22.40 ». Le nom du drone revient quand le Recorder se ferme."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo ogni giro il visore lo mostra, e resta lì tra una gara e l’altra. Su un circuito con giri consecutivi mostra invece gli ultimi insieme: «3L 22.40». Il nome del drone torna quando il Recorder si chiude."
+          }
+        }
+      }
+    },
+    "Mode %lld" : {
+      "comment" : "Settings: a radio stick mode (1 to 4)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo %lld"
+          }
+        }
+      }
+    },
+    "Radio stick mode" : {
+      "comment" : "Settings picker: the radio's stick mode",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stick-Modus der Funke"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de sticks de la emisora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode des manches de la radio"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità stick della radio"
+          }
+        }
+      }
+    },
+    "As set on the radio (SYS › Radio setup › Mode). The sticks need it when the radio is plugged in as USB Serial." : {
+      "comment" : "Settings detail",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie auf der Funke eingestellt (SYS › Radio setup › Mode). Die Sticks brauchen ihn, wenn die Funke als USB Serial angeschlossen ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como está en la emisora (SYS › Radio setup › Mode). Los sticks lo necesitan cuando la emisora está conectada como USB Serial."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme réglé sur la radio (SYS › Radio setup › Mode). Les manches en ont besoin quand la radio est branchée en USB Serial."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come impostata sulla radio (SYS › Radio setup › Mode). Gli stick ne hanno bisogno quando la radio è collegata come USB Serial."
+          }
+        }
+      }
+    },
+    "Dongle" : {
+      "comment" : "Live: source picker, the Wi-Fi dongle that receives analog video",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stick"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llave"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiavetta"
+          }
+        }
+      }
+    },
+    "Source" : {
+      "comment" : "Live: source picker, where the video comes from",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorgente"
+          }
+        }
+      }
+    },
+    "Changing the source saves the clips being recorded and starts over." : {
+      "comment" : "Live: source picker tooltip",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Wechsel der Quelle werden laufende Aufnahmen gesichert und es geht von vorn los."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al cambiar la fuente se guardan los clips en grabación y se vuelve a empezar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer de source garde les clips en cours et repart de zéro."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiando sorgente le clip in registrazione vengono salvate e si ricomincia."
+          }
+        }
+      }
+    },
+    "No picture from the goggles" : {
+      "comment" : "Live picture: the goggles' Wi-Fi link stalled",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Bild von der Brille"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin imagen de las gafas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’image des lunettes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna immagine dal visore"
+          }
+        }
+      }
+    },
+    "Looking for the goggles" : {
+      "comment" : "Menu bar icon menu: the goggles aren't found on the Wi-Fi yet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche die Brille"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando las gafas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche des lunettes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerco il visore"
+          }
+        }
+      }
+    },
+    "Their picture over Wi-Fi" : {
+      "comment" : "Sidebar: what the goggles source is, not connected yet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihr Bild über WLAN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su imagen por Wi-Fi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leur image en Wi-Fi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La loro immagine via Wi-Fi"
+          }
+        }
+      }
+    },
+    "Not from the goggles: their picture never stops, so there is no flight to find." : {
+      "comment" : "Settings detail under Keep flights with no code, only with the goggles as the source",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht von der Brille: Ihr Bild hört nie auf, ein Flug lässt sich nicht erkennen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No desde las gafas: su imagen nunca se corta, así que no hay vuelo que detectar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas depuis les lunettes : leur image ne s’arrête jamais, il n’y a pas de vol à repérer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non dal visore: la sua immagine non si ferma mai, quindi non c’è un volo da riconoscere."
+          }
+        }
+      }
+    },
+    "GOGGLES" : {
+      "comment" : "Live kicker, uppercase: the goggles' link",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BRILLE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GAFAS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LUNETTES"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VISORE"
+          }
+        }
+      }
+    },
+    "frames a second" : {
+      "comment" : "Live: after the number of frames a second received from the goggles",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder pro Sekunde"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imágenes por segundo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "images par seconde"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fotogrammi al secondo"
+          }
+        }
+      }
+    },
+    "Keep the goggles within Wi-Fi range: under 30 frames a second, the video skips." : {
+      "comment" : "Live: under the goggles' frame rate",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte die Brille in WLAN-Reichweite: Unter 30 Bildern pro Sekunde ruckelt das Video."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén las gafas al alcance del Wi-Fi: por debajo de 30 imágenes por segundo, el vídeo da saltos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garde les lunettes à portée du Wi-Fi : sous 30 images par seconde, la vidéo saute."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni il visore a portata di Wi-Fi: sotto i 30 fotogrammi al secondo il video va a scatti."
+          }
+        }
+      }
+    },
+    "NO GOGGLES" : {
+      "comment" : "Live kicker, uppercase: the goggles aren't found yet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KEINE BRILLE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIN GAFAS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAS DE LUNETTES"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NESSUN VISORE"
+          }
+        }
+      }
+    },
+    "Connect the goggles" : {
+      "comment" : "Live title: goggles as the source, not found yet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde die Brille"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta las gafas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecte les lunettes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega il visore"
+          }
+        }
+      }
+    },
+    "OverLap Recorder records what DJI Goggles 3 show, over Wi-Fi. They need tinkerglass with its Network and Screen Cast mods." : {
+      "comment" : "Live: goggles as the source. tinkerglass, Network and Screen Cast are names",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverLap Recorder nimmt über WLAN auf, was die DJI Goggles 3 zeigen. Sie brauchen tinkerglass mit den Mods Network und Screen Cast."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverLap Recorder graba por Wi-Fi lo que muestran las DJI Goggles 3. Necesitan tinkerglass con sus mods Network y Screen Cast."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverLap Recorder enregistre en Wi-Fi ce que montrent les DJI Goggles 3. Il leur faut tinkerglass avec ses mods Network et Screen Cast."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverLap Recorder registra via Wi-Fi ciò che mostrano i DJI Goggles 3. Serve tinkerglass con i mod Network e Screen Cast."
+          }
+        }
+      }
+    },
+    "Put the goggles and the Mac on the same Wi-Fi" : {
+      "comment" : "Goggles setup step",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brille und Mac ins selbe WLAN bringen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pon las gafas y el Mac en la misma Wi-Fi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mets les lunettes et le Mac sur le même Wi-Fi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metti il visore e il Mac sulla stessa rete Wi-Fi"
+          }
+        }
+      }
+    },
+    "In the goggles, Mods › Network: join your Wi-Fi, or start their hotspot and join it from the Mac." : {
+      "comment" : "Goggles setup step detail. Mods and Network are menu names in the goggles",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Brille, Mods › Network: Tritt deinem WLAN bei, oder starte ihren Hotspot und verbinde den Mac damit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En las gafas, Mods › Network: únete a tu Wi-Fi, o activa su punto de acceso y conéctate a él desde el Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans les lunettes, Mods › Network : rejoins ton Wi-Fi, ou lance leur point d’accès et connecte le Mac dessus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nel visore, Mods › Network: collegati al tuo Wi-Fi, oppure avvia il suo hotspot e collega il Mac."
+          }
+        }
+      }
+    },
+    "Turn on Screen Cast in the goggles" : {
+      "comment" : "Goggles setup step",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen Cast in der Brille einschalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa Screen Cast en las gafas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active Screen Cast dans les lunettes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva Screen Cast nel visore"
+          }
+        }
+      }
+    },
+    "Mods › Screen Cast. One viewer at a time: close its page in the browser, and turn off the goggles’ recording on the phone." : {
+      "comment" : "Goggles setup step detail",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mods › Screen Cast. Nur ein Zuschauer zugleich: Schließ die Seite im Browser und schalte die Brillenaufnahme auf dem Telefon aus."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mods › Screen Cast. Un solo espectador a la vez: cierra su página en el navegador y desactiva la grabación de las gafas en el teléfono."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mods › Screen Cast. Un seul spectateur à la fois : ferme sa page dans le navigateur et coupe l’enregistrement des lunettes sur le téléphone."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mods › Screen Cast. Un solo spettatore alla volta: chiudi la sua pagina nel browser e disattiva la registrazione del visore sul telefono."
+          }
+        }
+      }
+    },
+    "The picture shows here as soon as they answer." : {
+      "comment" : "Goggles setup step detail",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Bild erscheint hier, sobald sie antwortet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La imagen aparece aquí en cuanto respondan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’image s’affiche ici dès qu’elles répondent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’immagine appare qui appena risponde."
+          }
+        }
+      }
+    },
+    "Last try: %@" : {
+      "comment" : "Live: why the goggles' connection failed, a technical reason in English",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Versuch: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último intento: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernier essai : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimo tentativo: %@"
+          }
+        }
+      }
+    },
+    "Connecting to %@…" : {
+      "comment" : "Goggles setup step: the goggles' address",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde mit %@ …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectando con %@…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion à %@…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione a %@…"
+          }
+        }
+      }
+    },
+    "Looking for the goggles…" : {
+      "comment" : "Goggles setup step: searching the Wi-Fi",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche die Brille …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando las gafas…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche des lunettes…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerco il visore…"
+          }
+        }
+      }
+    },
+    "Goggles · Wi-Fi" : {
+      "comment" : "Live: source picker, the DJI goggles' own picture over Wi-Fi",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brille · WLAN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gafas · Wi-Fi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lunettes · Wi-Fi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visore · Wi-Fi"
+          }
+        }
+      }
+    },
+    "Goggles · USB" : {
+      "comment" : "Live: source picker, the DJI goggles' own picture over a USB cable",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brille · USB"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gafas · USB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lunettes · USB"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visore · USB"
+          }
+        }
+      }
+    },
+    "Their picture over USB" : {
+      "comment" : "Sidebar: what the goggles source is, on a cable, not connected yet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihr Bild über USB"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su imagen por USB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leur image en USB"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La loro immagine via USB"
+          }
+        }
+      }
+    },
+    "OverLap Recorder records what DJI Goggles 3 show, over a USB cable. They need tinkerglass with its Screen Cast mod." : {
+      "comment" : "Live: goggles as the source, on a cable. tinkerglass and Screen Cast are names",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverLap Recorder nimmt über ein USB-Kabel auf, was die DJI Goggles 3 zeigen. Sie brauchen tinkerglass mit dem Mod Screen Cast."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverLap Recorder graba por cable USB lo que muestran las DJI Goggles 3. Necesitan tinkerglass con su mod Screen Cast."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverLap Recorder enregistre par câble USB ce que montrent les DJI Goggles 3. Il leur faut tinkerglass avec son mod Screen Cast."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverLap Recorder registra via cavo USB ciò che mostrano i DJI Goggles 3. Serve tinkerglass con il mod Screen Cast."
+          }
+        }
+      }
+    },
+    "Plug the goggles into the Mac" : {
+      "comment" : "Goggles setup step, USB",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brille an den Mac anschließen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta las gafas al Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branche les lunettes au Mac"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega il visore al Mac"
+          }
+        }
+      }
+    },
+    "With a USB cable that carries data, tinkerglass running on the goggles." : {
+      "comment" : "Goggles setup step detail, USB",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit einem USB-Datenkabel, während tinkerglass auf der Brille läuft."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con un cable USB de datos y tinkerglass en marcha en las gafas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec un câble USB de données, tinkerglass lancé sur les lunettes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con un cavo USB dati e tinkerglass attivo sul visore."
+          }
+        }
+      }
+    },
+    "Close what else watches them" : {
+      "comment" : "Goggles setup step, USB: other programs",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Zuschauer schließen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cierra lo que también las esté viendo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferme ce qui les regarde aussi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi ciò che li sta già guardando"
+          }
+        }
+      }
+    },
+    "Screen Cast has one viewer at a time: the tinkerglass page, tg screencast, or the goggles’ recording on the phone." : {
+      "comment" : "Goggles setup step detail, USB. tg screencast is a command",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen Cast hat nur einen Zuschauer zugleich: die tinkerglass-Seite, tg screencast oder die Brillenaufnahme auf dem Telefon."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen Cast admite un solo espectador a la vez: la página de tinkerglass, tg screencast o la grabación de las gafas en el teléfono."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen Cast n’a qu’un spectateur à la fois : la page tinkerglass, tg screencast ou l’enregistrement des lunettes sur le téléphone."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen Cast ha un solo spettatore alla volta: la pagina di tinkerglass, tg screencast o la registrazione del visore sul telefono."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

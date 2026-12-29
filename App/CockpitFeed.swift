@@ -3,17 +3,17 @@ import RecorderEngine
 import SwiftUI
 
 /// The receiver's live picture on the cockpit's race screen, small, beside the laps: the quad's camera at a glance
-/// without leaving the race. Hidden while no dongle streams (the Live section has the setup).
+/// without leaving the race. Hidden while nothing streams (the Live section has the setup).
 struct CockpitFeed: View {
     let model: RecorderModel
 
-    /// Shown only with a dongle streaming: without one there is no picture to wait for
-    static func available(_ model: RecorderModel) -> Bool { model.phase == .running && model.snapshot.dongle == .ready }
+    /// Shown only with a source streaming: without one there is no picture to wait for
+    static func available(_ model: RecorderModel) -> Bool { model.phase == .running && model.snapshot.ready }
 
     var body: some View {
         let s = model.snapshot
         PreviewView(sink: model.preview)
-            .aspectRatio(4 / 3, contentMode: .fit)
+            .aspectRatio(s.pictureRatio, contentMode: .fit)
             .background(Theme.videoGround)
             .clipShape(RoundedRectangle(cornerRadius: 18))
             .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color(white: 0.17)))
@@ -22,6 +22,8 @@ struct CockpitFeed: View {
                     if s.recording { Circle().fill(Theme.danger).frame(width: 7, height: 7) }
                     if let c = s.sweepingChannel ?? s.channel {
                         Text(verbatim: Raceband.name(c)).font(.system(size: 11, weight: .semibold)).monospacedDigit()
+                    } else if s.goggles != nil {
+                        Text(verbatim: "Goggles 3").font(.system(size: 11, weight: .semibold))
                     }
                 }
                 .padding(.horizontal, 8).padding(.vertical, 3).background(.black.opacity(0.6), in: Capsule())
@@ -55,10 +57,7 @@ struct CockpitLiveRow: View {
                     // 30 a second, read straight from the joystick: the rest of the window doesn't redraw
                     TimelineView(.periodic(from: .now, by: 1.0 / 30)) { _ in
                         let s = reader.latest.map { Sticks($0) } ?? Sticks()
-                        HStack(spacing: 10) {
-                            Gimbal(x: s.yaw, y: s.throttle)
-                            Gimbal(x: s.roll, y: s.pitch)
-                        }
+                        GimbalPair(sticks: s)
                     }
                     .frame(maxWidth: 240)
                     Text(verbatim: model.snapshot.sticks ?? "").font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)

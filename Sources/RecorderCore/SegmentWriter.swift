@@ -21,6 +21,8 @@ public final class SegmentWriter {
     public let folder: URL
     public let segmentLength: Double
     public let bitrate: Int
+    /// Frames a second at most: the last frame lasts one frame
+    public let frameRate: Double
     public private(set) var finished: [Segment] = []
     /// Frames the encoder wasn't ready for
     public private(set) var dropped = 0
@@ -34,26 +36,40 @@ public final class SegmentWriter {
     private var index = 0
     private let group = DispatchGroup()
 
-    public init(folder: URL, segmentLength: Double = 60, bitrate: Int = 4_000_000) throws {
-        self.folder = folder; self.segmentLength = segmentLength; self.bitrate = bitrate
+    public init(folder: URL, segmentLength: Double = 60, bitrate: Int = 4_000_000, frameRate: Double = 60) throws {
+        self.folder = folder; self.segmentLength = segmentLength; self.bitrate = bitrate; self.frameRate = frameRate
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     }
 
     /// Appends a frame; returns its pixel buffer (BGRA) for the sync code reader, nil if it was dropped.
     @discardableResult
     public func append(_ f: KpFrame) throws -> CVPixelBuffer? {
-        guard f.time > lastTime else { return nil }  // out of order or duplicate
-        if let c = current, f.width != size.w || f.height != size.h || f.time - c.start >= segmentLength { finishSegment() }
-        if writer == nil { try startSegment(f) }
+        try append(time: f.time, width: f.width, height: f.height, format: kCVPixelFormatType_32BGRA) { pool in
+            var pb: CVPixelBuffer?
+            guard let pool, CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pb) == kCVReturnSuccess, let pb else { return nil }
+            Self.fill(pb, rgb0: f.rgb0, width: f.width, height: f.height)
+            return pb
+        }
+    }
+
+    /// Appends a frame already in a pixel buffer (the goggles' decoded picture); returns it, nil if it was dropped.
+    @discardableResult
+    public func append(_ pb: CVPixelBuffer, time: Double) throws -> CVPixelBuffer? {
+        try append(time: time, width: CVPixelBufferGetWidth(pb), height: CVPixelBufferGetHeight(pb),
+                   format: CVPixelBufferGetPixelFormatType(pb)) { _ in pb }
+    }
+
+    private func append(time: Double, width: Int, height: Int, format: OSType,
+                        _ pixels: (CVPixelBufferPool?) -> CVPixelBuffer?) throws -> CVPixelBuffer? {
+        guard time > lastTime else { return nil }  // out of order or duplicate
+        if let c = current, width != size.w || height != size.h || time - c.start >= segmentLength { finishSegment() }
+        if writer == nil { try startSegment(time: time, width: width, height: height, format: format) }
         guard let input, let adaptor, let c = current else { return nil }
-        guard input.isReadyForMoreMediaData, let pool = adaptor.pixelBufferPool else { dropped += 1; return nil }
-        var pb: CVPixelBuffer?
-        guard CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pb) == kCVReturnSuccess, let pb else { dropped += 1; return nil }
-        Self.fill(pb, rgb0: f.rgb0, width: f.width, height: f.height)
-        let pts = CMTime(seconds: f.time - c.start, preferredTimescale: 600_000)
+        guard input.isReadyForMoreMediaData, let pb = pixels(adaptor.pixelBufferPool) else { dropped += 1; return nil }
+        let pts = CMTime(seconds: time - c.start, preferredTimescale: 600_000)
         guard adaptor.append(pb, withPresentationTime: pts) else { throw writer?.error ?? CocoaError(.fileWriteUnknown) }
-        lastTime = f.time
-        current!.end = f.time
+        lastTime = time
+        current!.end = time
         current!.frames += 1
         return pb
     }
@@ -70,7 +86,7 @@ public final class SegmentWriter {
         finished.filter { $0.end >= start && $0.start <= end }
     }
 
-    private func startSegment(_ f: KpFrame) throws {
+    private func startSegment(time: Double, width: Int, height: Int, format: OSType) throws {
         index += 1
         let name = String(format: "segment-%04d.mov", index)
         let url = folder.appendingPathComponent(name)
@@ -80,19 +96,19 @@ public final class SegmentWriter {
         w.movieFragmentInterval = CMTime(seconds: 2, preferredTimescale: 600)
         let settings: [String: Any] = [
             AVVideoCodecKey: AVVideoCodecType.hevc,
-            AVVideoWidthKey: f.width, AVVideoHeightKey: f.height,
+            AVVideoWidthKey: width, AVVideoHeightKey: height,
             AVVideoCompressionPropertiesKey: [
                 AVVideoAverageBitRateKey: bitrate,
                 // a keyframe every second: clips are cut without re-encoding, on keyframes
                 AVVideoMaxKeyFrameIntervalDurationKey: 1,
-                AVVideoExpectedSourceFrameRateKey: 60,
+                AVVideoExpectedSourceFrameRateKey: Int(frameRate),
             ],
         ]
         let i = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
         i.expectsMediaDataInRealTime = true
         let a = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: i, sourcePixelBufferAttributes: [
-            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
-            kCVPixelBufferWidthKey as String: f.width, kCVPixelBufferHeightKey as String: f.height,
+            kCVPixelBufferPixelFormatTypeKey as String: format,
+            kCVPixelBufferWidthKey as String: width, kCVPixelBufferHeightKey as String: height,
             kCVPixelBufferIOSurfacePropertiesKey as String: [:],
         ])
         guard w.canAdd(i) else { throw CocoaError(.fileWriteUnknown) }
@@ -100,8 +116,8 @@ public final class SegmentWriter {
         guard w.startWriting() else { throw w.error ?? CocoaError(.fileWriteUnknown) }
         w.startSession(atSourceTime: .zero)
         writer = w; input = i; adaptor = a
-        size = (f.width, f.height)
-        current = Segment(file: name, start: f.time, end: f.time, frames: 0)
+        size = (width, height)
+        current = Segment(file: name, start: time, end: time, frames: 0)
     }
 
     private func finishSegment() {
@@ -109,7 +125,7 @@ public final class SegmentWriter {
         writer = nil; input = nil; adaptor = nil; current = nil
         guard c.frames > 0 else { w.cancelWriting(); return }
         var seg = c
-        seg.end = c.end + 1.0 / 60  // the last frame lasts one frame
+        seg.end = c.end + 1 / frameRate  // the last frame lasts one frame
         i.markAsFinished()
         w.endSession(atSourceTime: CMTime(seconds: seg.end - seg.start, preferredTimescale: 600_000))
         finished.append(seg)

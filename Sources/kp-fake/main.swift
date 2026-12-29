@@ -3,7 +3,11 @@
 //   KPFAKE_SCRIPT="on=40:code=4821@5,off=15,on=40:code=1234@5" KPFAKE_VTX=R8 overlap-rec --kp .build/debug/kp-fake
 // Steps: on=S (picture for S seconds; code=XXXX@T shows the race code from T s for 8 s, counting from 0;
 // snr=N), weak=S (picture with SNR 8, the far end of the track), off=S (no picture). After the last step: off.
+// KPFAKE_VIDEO=<movie> shows that movie's frames (looped) as the picture instead of the grey test scene: real goggle
+// footage for screenshots of the app.
 // Picture only when the watched frequency is the VTX's (KPFAKE_VTX, default R8), so the sweep has something to find.
+import AVFoundation
+import CoreImage
 import Foundation
 import RecorderCore
 
@@ -73,6 +77,38 @@ func scene(_ t: Double) -> (snr: Double, code: (String, Int)?)? {
     return nil
 }
 
+/// KPFAKE_VIDEO's frames, read one at a time and started over at the end
+final class Footage {
+    let url: URL
+    private var reader: AVAssetReader?
+    private var output: AVAssetReaderTrackOutput?
+    private let context = CIContext()
+    init(url: URL) { self.url = url }
+
+    func next() -> CGImage? {
+        if let image = read() { return image }
+        open()
+        return read()
+    }
+
+    private func read() -> CGImage? {
+        guard let output, let sample = output.copyNextSampleBuffer(), let buffer = CMSampleBufferGetImageBuffer(sample) else { return nil }
+        let ci = CIImage(cvPixelBuffer: buffer)
+        return context.createCGImage(ci, from: ci.extent)
+    }
+
+    private func open() {
+        reader?.cancelReading()
+        let asset = AVURLAsset(url: url)
+        guard let track = asset.tracks(withMediaType: .video).first, let r = try? AVAssetReader(asset: asset) else { reader = nil; output = nil; return }
+        let o = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+        r.add(o)
+        r.startReading()
+        reader = r; output = o
+    }
+}
+let footage = env["KPFAKE_VIDEO"].map { Footage(url: URL(fileURLWithPath: $0)) }
+
 let t0 = RecorderClock.now()
 var seq: UInt32 = 0
 var nextStatus = t0 + 1
@@ -84,7 +120,7 @@ while true {
     let t = now - t0
     let sc = getWatched() == vtx ? scene(t) : nil
     if let sc {
-        let rgb0 = FrameSynth.frame(index: Int(seq), code: sc.code)
+        let rgb0 = FrameSynth.frame(index: Int(seq), code: sc.code, background: footage?.next())
         do { try out.write(contentsOf: FrameStream.header(width: 720, height: 480, seq: seq, time: now) + rgb0) } catch { exit(0) }
         shownFrames += 1
     }

@@ -13,6 +13,9 @@ public final class RecorderServer: @unchecked Sendable {
     private(set) var outbox: ClipOutbox?
     var state: () -> RecorderState = RecorderServer.off
     var onRaceEnded: (String) -> Void = { _ in }
+    /// The running session's view of the cockpit phone's race screen, with the clock estimate at hand (the sticks of a race
+    /// it has no picture of)
+    var onSessionCockpit: (CockpitState, ClockSync.Estimate?) -> Void = { _, _ in }
     var log: (String) -> Void = { _ in }
     /// The latest race screen of the phone on the control connection, with its name; nil once it left. Called on `queue`.
     public var onCockpit: (CockpitState?, String?) -> Void = { _, _ in }
@@ -50,6 +53,10 @@ public final class RecorderServer: @unchecked Sendable {
     var busy: Bool { peers.values.contains { $0.isStreaming } }
     private var clipPeers: [Peer] { peers.values.filter { $0.greeted && !$0.isControl } }
     private var controlPeer: Peer?
+    /// Other phones on their race screen while one has the cockpit, oldest first: each takes over, with its latest
+    /// state, once the ones before it left. Kicking the cockpit phone instead made the two reconnect in turn, and the
+    /// cockpit flicker between their screens.
+    private var standby: [Peer] = []
     private var clock = ClockSync()
     private var pinger: DispatchSourceTimer?
     /// Seconds between two pings to the cockpit phone
@@ -57,15 +64,15 @@ public final class RecorderServer: @unchecked Sendable {
 
     /// A session starts: its clips go to the phones from now on (on `queue`).
     func attach(outbox: ClipOutbox, state: @escaping () -> RecorderState, onRaceEnded: @escaping (String) -> Void,
-                log: @escaping (String) -> Void) {
-        self.outbox = outbox; self.state = state; self.onRaceEnded = onRaceEnded; self.log = log
-        for p in clipPeers { for info in outbox.waiting { p.send(.clipReady(info)) } }
+                onCockpit: @escaping (CockpitState, ClockSync.Estimate?) -> Void = { _, _ in }, log: @escaping (String) -> Void) {
+        self.outbox = outbox; self.state = state; self.onRaceEnded = onRaceEnded; self.onSessionCockpit = onCockpit; self.log = log
+        for p in clipPeers { for info in outbox.waiting where p.version >= info.since { p.send(.clipReady(info)) } }
         stateChanged(force: true)
     }
 
     /// The session ended (on `queue`).
     func detach() {
-        outbox = nil; state = Self.off; onRaceEnded = { _ in }; log = baseLog
+        outbox = nil; state = Self.off; onRaceEnded = { _ in }; onSessionCockpit = { _, _ in }; log = baseLog
         stateChanged(force: true)
     }
 
@@ -103,7 +110,7 @@ public final class RecorderServer: @unchecked Sendable {
 
     /// A clip was cut: tell every connected phone.
     func announce(_ info: RecorderClipInfo) {
-        for p in clipPeers { p.send(.clipReady(info)) }
+        for p in clipPeers where p.version >= info.since { p.send(.clipReady(info)) }
         stateChanged(force: true)
     }
 
@@ -131,7 +138,8 @@ public final class RecorderServer: @unchecked Sendable {
             case .failed, .cancelled:
                 if let n = peer.name { self.log("phone link: \(n) left\(peer.isControl ? " (cockpit)" : "")") }
                 self.peers[id] = nil
-                if self.controlPeer === peer { self.controlPeer = nil; self.stopPinging(); self.onCockpit(nil, nil) }
+                self.standby.removeAll { $0 === peer }
+                if self.controlPeer === peer { self.controlPeer = nil; self.stopPinging(); self.promoteStandby() }
             default: break
             }
         }
@@ -147,23 +155,30 @@ public final class RecorderServer: @unchecked Sendable {
             peer.send(.hello(role: "recorder", version: RecorderWire.version, name: Host.current().localizedName ?? "Mac"))
             if role == RecorderWire.controlRole {
                 peer.isControl = true
-                if let old = controlPeer, old !== peer { old.connection.cancel() }     // one cockpit phone: the latest
-                controlPeer = peer
-                log("phone link: \(name) connected (cockpit)")
-                stopPinging()
-                if version >= 4 { startPinging() }
+                if let old = controlPeer, old !== peer {
+                    // the same phone again (its old connection not dropped yet) takes over; another one waits its turn
+                    guard old.name == name else {
+                        standby.append(peer)
+                        log("phone link: \(name) waits for the cockpit (\(old.name ?? "another phone") has it)")
+                        return
+                    }
+                    old.connection.cancel()
+                }
+                takeCockpit(peer)
                 return
             }
             peer.send(.state(state()))
-            let waiting = outbox?.waiting ?? []
+            let waiting = (outbox?.waiting ?? []).filter { version >= $0.since }
             for info in waiting { peer.send(.clipReady(info)) }
             log("phone link: \(name) connected, \(waiting.count) clip(s) waiting")
         case .cockpit(let s):
+            peer.lastCockpit = s
             guard peer === controlPeer else { return }
             onCockpit(s, peer.name)
+            onSessionCockpit(s, clock.estimate)
         case .getClip(let id):
-            // a clip waiting for a phone, else any clip of the library (the phone's video picker)
-            guard let url = outbox?.file(id) ?? library.flatMap({ ClipCatalog.file(id, root: $0) }) else {
+            // a clip waiting for a phone, else any clip of the library (the phone's video picker); sticks alone have no clip
+            guard outbox?.isSticksOnly(id) != true, let url = outbox?.file(id) ?? library.flatMap({ ClipCatalog.file(id, root: $0) }) else {
                 peer.send(.clipMissing(id: id)); return
             }
             peer.stream(id: id, file: url)
@@ -187,6 +202,20 @@ public final class RecorderServer: @unchecked Sendable {
             onClock(clock.estimate)
         default: break
         }
+    }
+
+    private func takeCockpit(_ peer: Peer) {
+        controlPeer = peer
+        log("phone link: \(peer.name ?? "a phone") connected (cockpit)")
+        stopPinging()
+        if peer.version >= 4 { startPinging() }
+        if let s = peer.lastCockpit { onCockpit(s, peer.name) }
+    }
+
+    /// The cockpit phone left: the next one waiting takes over, else no phone
+    private func promoteStandby() {
+        guard !standby.isEmpty else { onCockpit(nil, nil); return }
+        takeCockpit(standby.removeFirst())
     }
 
     // MARK: clock sync (phase 3)
@@ -215,6 +244,8 @@ public final class RecorderServer: @unchecked Sendable {
         var version = 0
         /// The cockpit's control connection: no clips, no states
         var isControl = false
+        /// Its latest race screen (a phone waiting for the cockpit keeps sending them)
+        var lastCockpit: CockpitState?
         private var framer = RecorderFramer()
         private var streaming = false
         var isStreaming: Bool { streaming || !queued.isEmpty }

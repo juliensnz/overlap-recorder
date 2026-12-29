@@ -16,6 +16,10 @@ struct SyncAztecImage {
 
     /// The frame in grey, at most `maxWidth` wide (the decoder works in the frame's own pixels; larger frames are scaled down)
     init?(_ image: CIImage, maxWidth: Int = 1280) {
+        #if targetEnvironment(simulator)
+        // on a busy Mac the simulator's GPU sometimes draws an older frame than the one asked for: read a decoded frame directly
+        if let pb = image.pixelBuffer, CVPixelBufferGetWidth(pb) <= maxWidth, let grey = Self(luma: pb) { self = grey; return }
+        #endif
         // luma in the red channel, which an L8 render keeps
         var img = image.transformed(by: CGAffineTransform(translationX: -image.extent.minX, y: -image.extent.minY))
             .applyingFilter("CIColorMatrix", parameters: ["inputRVector": CIVector(x: 0.299, y: 0.587, z: 0.114, w: 0)])
@@ -31,6 +35,21 @@ struct SyncAztecImage {
         }
         self.init(width: w, height: h, px: px)
     }
+
+    #if targetEnvironment(simulator)
+    /// The grey plane of a decoded frame, copied without Core Image; nil for other pixel formats
+    private init?(luma pb: CVPixelBuffer) {
+        guard CVPixelBufferGetPixelFormatType(pb) == kCVPixelFormatType_420YpCbCr8BiPlanarFullRange else { return nil }
+        CVPixelBufferLockBaseAddress(pb, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(pb, .readOnly) }
+        let w = CVPixelBufferGetWidthOfPlane(pb, 0), h = CVPixelBufferGetHeightOfPlane(pb, 0), row = CVPixelBufferGetBytesPerRowOfPlane(pb, 0)
+        guard w >= 32, h >= 32, let base = CVPixelBufferGetBaseAddressOfPlane(pb, 0) else { return nil }
+        var px: [UInt8] = []
+        px.reserveCapacity(w * h)
+        for y in 0..<h { px.append(contentsOf: UnsafeRawBufferPointer(start: base + y * row, count: w)) }
+        self.init(width: w, height: h, px: px)
+    }
+    #endif
 
     /// Bilinear grey level at (x, y), pixel centres at integer + 0.5
     @inline(__always) func at(_ x: Double, _ y: Double) -> Double {
