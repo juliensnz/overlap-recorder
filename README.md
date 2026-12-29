@@ -6,9 +6,10 @@ Wi-Fi dongle into a 5.8 GHz **analog** video receiver and records your drone's f
 - finds your channel (Raceband R1–R8, or pick one) and records continuously, recovering from stream drops;
 - cuts **one clip per race** by reading the race sync code OverLap shows before lap 1, already lined up on the race clock;
 - sends each clip to OverLap on your iPhone over peer-to-peer Wi-Fi right after the race (no router needed);
+- with the radio on USB, keeps your sticks and the quad's rates with each clip, and shows your lap times on the quad's OSD;
 - keeps flights with no code too, saves the last 30 s on demand, and cleans up old sessions.
 
-Analog only (no DJI, HDZero or Walksnail), one dongle per pilot, Apple silicon Macs with macOS 15 or later.
+Analog video only (no DJI, HDZero or Walksnail), one dongle per pilot, Apple silicon Macs with macOS 15 or later.
 
 ## Install
 
@@ -19,6 +20,12 @@ The app is **not signed or notarized**, so macOS blocks it the first time. Eithe
 - run `xattr -dr com.apple.quarantine "/Applications/OverLap Recorder.app"` in Terminal.
 
 Plug the T3U Plus in a **USB 3** port. The app switches the dongle to USB 3 mode by itself after each plug-in.
+
+## Radio (optional)
+
+With an EdgeTX radio (ExpressLRS or Crossfire) and Betaflight, the Recorder reads your sticks and the quad's rates over
+USB, and writes your last lap on the OSD (the **Craft name** element). The app walks you through it: click **Lap times on the
+OSD** in the Sticks card, and it copies its script (in `RadioScript/`) to the radio.
 
 ## Build from source
 
